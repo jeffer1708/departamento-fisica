@@ -1,0 +1,163 @@
+
+/* Buscador y filtro */
+.semilleros-controles {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin: 25px 0 35px;
+}
+
+.main:has(.semilleros-controles) {
+  padding-top: 0.1rem;  
+}
+
+.main:has(.semilleros-controles) {
+  padding-top: 0.1rem;
+  max-width: 1350px;     /* Amplía el ancho máximo (antes 1100px; usa 'none' para ancho completo) */
+  padding-left: 0.1rem;    /* Reduce el margen exterior izquierdo */
+  padding-right: 0.1rem;   /* Reduce el margen exterior derecho */
+}
+.semilleros-buscador,
+.semilleros-filtro {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+}
+
+/* Distribución de tarjetas */
+.semilleros-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  align-items: start;
+}
+
+/* Tarjetas */
+.semillero-card {
+  background: #ffffff;
+  color: #222222;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease;
+}
+
+.semillero-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Imagen superior */
+.semillero-imagen {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+}
+
+/* Fondo difuminado con la misma imagen */
+.semillero-imagen::before {
+  content: '';
+  position: absolute;
+  inset: -20px;                 
+  background-image: var(--fondo);
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) brightness(0.8);
+}
+
+/* Imagen completa al frente */
+.semillero-logo {
+  position: relative;          
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Contenido */
+.semillero-contenido {
+  padding: 20px;
+}
+
+.semillero-card h2 {
+  font-size: 22px;
+}
+
+.semillero-card p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.semillero-grupo {
+  font-size: 14px;
+}
+
+.semilleros-buscador,
+.semilleros-filtro {
+  font-size: 17px;
+}
+
+/* Estados */
+.estado-activo {
+  color: #16803c;
+  font-weight: bold;
+}
+
+.estado-inactivo {
+  color: #b42318;
+  font-weight: bold;
+}
+
+/* Información desplegable */
+.semillero-detalles {
+  margin-top: 18px;
+}
+
+.semillero-detalles summary {
+  background: #302080;
+  color: white;
+  text-align: center;
+  padding: 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+  list-style: none;
+}
+
+.semillero-detalles summary:hover {
+  background: #4433a0;
+}
+
+.semillero-informacion {
+  padding: 15px 5px 5px;
+}
+
+.semillero-informacion a {
+  color: #302080;
+  text-decoration: underline;
+}
+
+.sin-resultados {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 30px;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 700px) {
+  .semilleros-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .semilleros-controles {
+    grid-template-columns: 1fr;
+  }
+}

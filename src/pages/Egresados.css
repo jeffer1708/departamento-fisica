@@ -1,0 +1,346 @@
+.egresados-section > .egresados-intro {
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.egresados-section h1 {
+  font-size: 42px;
+}
+
+.main:has(.egresados-section) {
+  padding-top: 0.1rem;
+  max-width: 1350px;     /* Amplía el ancho máximo (antes 1100px; usa 'none' para ancho completo) */
+  padding-left: 0.1rem;    /* Reduce el margen exterior izquierdo */
+  padding-right: 0.1rem;   /* Reduce el margen exterior derecho */
+}
+.main:has(.semilleros-controles) .page {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+.main:has(.egresados-section) {
+  padding-top: 0.1rem;
+}
+.egresados-heading {
+  margin-bottom: 28px;
+}
+
+.egresados-heading h2 {
+  font-size: 30px;
+}
+
+.egresados-heading p {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.egresados-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.egresado-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Nombre de cada egresado */
+.egresado-card h2 {
+  font-size: 25px;
+  line-height: 1.3;
+  margin-bottom: 18px;
+}
+
+.egresado-card p {
+  font-size: 18px;
+  line-height: 1.75;
+  margin-bottom: 15px;
+}
+
+.egresado-card strong {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.egresado-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
+}
+
+.egresado-card .egresado-info {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.egresado-card a {
+  font-size: 17px;
+}
+
+.egresado-image {
+  height: 250px;
+  position: relative;
+  overflow: hidden;
+  background: #e5e5e5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Imagen de los egresados */
+.egresado-image {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #25213b;
+}
+
+/* Fondo difuminado con la misma fotografía */
+.egresado-image::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  background-image: var(--fondo);
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) brightness(0.8);
+}
+
+/* Fotografía completa al frente */
+.egresado-image img {
+  position: relative;
+  width: 85%;
+  height: 95%;
+  object-fit: contain;
+  display: block;
+  z-index: 1;
+}
+
+.egresado-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.egresado-content {
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.egresado-content h3 {
+  font-size: 30px;
+  line-height: 1.25;
+  margin: 0 0 10px;
+  color: var(--text-color);
+}
+
+.egresado-year {
+  font-size: 18px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.egresado-area {
+  display: inline-block;
+  align-self: flex-start;
+  background: rgba(40, 110, 160, 0.12);
+  color: var(--accent-color);
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.egresado-institution {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-color);
+  margin-bottom: 12px;
+}
+
+.egresado-description {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.egresado-link {
+  margin-top: auto;
+  color: var(--accent-color);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.egresado-link:hover {
+  text-decoration: underline;
+}
+
+.egresados-notice {
+  margin-top: 35px;
+  padding: 22px;
+  border-left: 4px solid var(--accent-color);
+  background: var(--card-bg);
+  border-radius: 8px;
+}
+
+.egresados-notice h3 {
+  margin-top: 0;
+  color: var(--text-color);
+}
+
+.egresados-notice p {
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .egresados-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .egresado-image {
+    height: 220px;
+  }
+}
+
+
+/* ==========================================
+   MAPA DE EGRESADOS
+========================================== */
+
+.egresados-mapa-section {
+  margin: 55px 0;
+}
+
+.egresados-mapa-section .egresados-heading {
+  margin-bottom: 25px;
+}
+
+/* Leyenda */
+
+.mapa-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 18px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.mapa-leyenda span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.leyenda-punto {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+.leyenda-punto.actual {
+  background: #3b82f6;
+}
+
+.leyenda-punto.historico {
+  background: #f59e0b;
+}
+
+/* Contenedor del mapa */
+
+.egresados-mapa {
+  width: 100%;
+  height: 450px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 1;
+}
+
+/* Ventanas emergentes */
+
+.mapa-popup {
+  min-width: 190px;
+  max-width: 250px;
+}
+
+.mapa-popup h3 {
+  font-size: 19px;
+}
+
+.mapa-popup p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.mapa-popup small {
+  font-size: 14px;
+}
+
+/* Nota inferior */
+
+.mapa-nota {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 600px) {
+
+  .egresados-mapa {
+    height: 350px;
+  }
+
+  .mapa-leyenda {
+  font-size: 16px;
+}
+
+}
+
+/* Centrar encabezados de las secciones */
+.egresados-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.egresados-heading h2 {
+  text-align: center;
+}
+
+/* Centrar el título del mapa */
+.egresados-mapa-section .egresados-heading {
+  text-align: center;
+}
+
+.egresados-mapa-section .egresados-heading h2 {
+  text-align: center;
+}

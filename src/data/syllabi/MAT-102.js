@@ -1,0 +1,101 @@
+// Cálculo I (MAT-102) — Microcurrículo SIMCA, Universidad del Cauca. Última edición: 07/12/2015.
+export default {
+  hoursPerWeek: 4,
+  lastEdit: '2015-12-07',
+  hours: { directTeaching: 64, lab: 0, workshops: 0, consultation: 32, independent: 96, defense: 0 },
+  es: {
+    modality: 'Teoría',
+    area: 'Matemáticas',
+    description: [
+      'El cálculo Diferencial y el cálculo Integral son las dos áreas básicas de una rama de la matemática llamada Análisis matemático. El Cálculo diferencial se ocupa del estudio y de las aplicaciones prácticas de razones de cambio. El curso de Cálculo I, básicamente está orientado al estudio del Cálculo Diferencial y sus aplicaciones. Si se tiene en cuenta que el cálculo inicia donde la matemática elemental cesa, que toma ideas de ella y las extiende a situaciones más generales; que la ubicuidad de sus aplicaciones es amplia, se deduce que el curso de Cálculo I, es fundamental y que proporciona herramientas valiosas no sólo para el estudio del Cálculo Integral y las Ecuaciones Diferenciales, sino, para emprender la solución de problemas en otras áreas del conocimiento como la Física, Astronomía, Química, Ingeniería y también en las Ciencias Sociales.',
+      'El estudio del límite, continuidad y derivada de una función, permitirán resolver problemas sobre recta tangente y recta normal a una curva en un punto dado, resolver problemas en los cuales se estudie el cambio de una cantidad respecto de otra: problemas de razón de cambio; trazar curvas de funciones sin hacer uso de tabulaciones, ni de la implementación de una “máquina” y por último se resuelven problemas en los cuales se analice el comportamiento de una función en un determinado intervalo: problemas de máximos y mínimos.',
+    ],
+    objectives: [
+      'Contribuir a la formación de una disciplina de estudio.',
+      'Crear conciencia en el estudiante sobre la importancia del manejo correcto de la simbología matemática.',
+      'Presentar algunas aplicaciones de la matemática a las ciencias naturales y sociales.',
+    ],
+    specificObjectives: [
+      'Calcular el límite de funciones reales.',
+      'Analizar la continuidad de una función en un punto y en un intervalo.',
+      'Calcular la derivada de una función e interpretar geométricamente el resultado obtenido.',
+      'Aplicar el concepto de derivada en la solución de problemas.',
+      'Identificar las ecuaciones de las cónicas.',
+      'Graficar funciones mediante el uso de derivadas.',
+    ],
+    units: [
+      {
+        title: 'Capítulo I. Límite y continuidad de funciones',
+        topics: [
+          '1.1 Introducción, definición de límite',
+          '1.2 Propiedades de los límites de funciones',
+          '1.3 Límites laterales – Límite por la izquierda – Límite por la derecha',
+          '1.4 Límites al infinito y en infinito. Asíntotas verticales, horizontales y oblicuas',
+          '1.5 Continuidad de una función. Discontinuidad removible y discontinuidad esencial',
+          '1.6 Teorema del valor intermedio',
+          '1.7 Teorema de la función intermedia',
+          '1.8 Límite de funciones trigonométricas',
+          '1.9 Teoremas sobre continuidad de funciones',
+          '1.10 Continuidad de una función en un intervalo abierto, cerrado, semiabierto',
+        ],
+      },
+      {
+        title: 'Capítulo II. Derivada de una función',
+        topics: [
+          '2.1 Derivada de una función – Definición',
+          '2.2 Interpretación geométrica de la derivada',
+          '2.3 Rectas tangente y normal a una curva en un punto',
+          '2.4 Fórmulas de derivación – Deducción de dichas fórmulas',
+          '2.5 Derivada de la función compuesta – Regla de la cadena',
+          '2.6 Derivación implícita – Derivadas de orden superior',
+          '2.7 Derivada de las funciones trigonométricas, trigonométricas inversas, exponenciales y logarítmicas',
+          '2.7 Parametrización de funciones y sus derivadas',
+          '2.7 Derivada de la función inversa',
+          '2.8 Diferenciabilidad y continuidad',
+        ],
+      },
+      {
+        title: 'Capítulo III. Aplicaciones de la derivada',
+        topics: [
+          '3.1 Teorema de Rolle y teorema del valor medio',
+          '3.2 La derivada como razón de cambio. Razones de cambio relacionadas',
+          '3.3 Valores máximos y mínimos de una función en un intervalo',
+          '3.4 Máximos y mínimos locales (relativos)',
+          '3.5 Funciones crecientes o decrecientes – criterio de la primera derivada',
+          '3.6 Concavidad y puntos de inflexión – criterio de la segunda derivada',
+          '3.7 Problemas sobre máximos y mínimos',
+          '3.8 Diferenciales',
+          '3.9 Formas indeterminadas y regla de L’Hopital',
+        ],
+      },
+      {
+        title: 'Capítulo IV. Cónicas y coordenadas polares',
+        topics: [
+          '4.1 Circunferencia',
+          '4.2 La parábola',
+          '4.3 Elipse e hipérbola',
+          '4.4 Traslación y rotación de ejes',
+          '4.5 Sistemas de coordenadas polares',
+          '4.6 Gráficas de ecuaciones en coordenadas polares',
+        ],
+      },
+    ],
+    methodology: [
+      'El desarrollo de esta materia se llevará a cabo a través de actividades de docencia directa y talleres dirigidos que serán realizados dentro de las horas de clase. Adicionalmente, ellos contarán con horas de consulta al profesor y realizarán un trabajo independiente orientado por su docente.',
+      'Se entregarán periódicamente preguntas y problemas de cada unidad para ser resueltos por los estudiantes.',
+      'Se orientará sobre las dificultades presentadas en el desarrollo de los temas, una vez los estudiantes hayan demostrado un estudio previo de estos tópicos y se estimulará la consulta estudiantil para asesorar sobre las dudas, intereses o dificultades acerca de los tópicos del curso.',
+    ],
+    evaluation:
+      'El tipo de evaluación y la respectiva ponderación deben ser concertadas, el primer día de clase, con los estudiantes y teniendo en cuenta el reglamento estudiantil de la Universidad del Cauca.',
+    bibliography: [
+      'Leithold, Louis. El Cálculo con Geometría Analítica. (Biblioteca central: 515.15 L533)',
+      'Piskunov, N. Cálculo Diferencial e Integral. (Biblioteca central: 515.3 P677)',
+      'Pinzón, Álvaro. Cálculo Diferencial. (Biblioteca central: 515.4076 P661)',
+      'Apóstol, Tom M. Calculus. Volumen I y II. Ed. Reverté. (Biblioteca central: 515.1 A645)',
+      'Salas, Hille. Calculus. Volumen I y II, 2ª edición. (Biblioteca central: 515 S161)',
+      'Swokowski, Earl W. Cálculo con Geometría Analítica, 2ª edición. (Biblioteca central: 515. 150 76S979)',
+      'Larson, Roland E. Cálculo y Geometría Analítica, Volumen I, 6ª edición. (Biblioteca central: 515.15 L334)',
+      'Edwards and Penney. Cálculo con Geometría Analítica, cuarta edición.',
+    ],
+  },
+}

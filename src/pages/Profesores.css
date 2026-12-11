@@ -1,0 +1,342 @@
+/* Estilos de la sección Profesores (solo clases que empiezan por "prof"). */
+
+/* ---------- Página a todo el ancho, pegada al banner ----------
+   "Página ancha" = la que lleva la clase page--ancha (la pone PageShell con la prop `ancha`)
+   o, como respaldo, cualquier .page que contenga el buscador de profesores. */
+
+/* 1) El contenedor <main> deja de limitar el ancho y quita el espacio de arriba:
+      ese espacio (3.5rem) era el que separaba el título del banner. */
+.main:has(> .page--ancha),
+.main:has(> .page > .prof-buscador) {
+  max-width: none;
+  padding-top: 0;          /* Ajusta aquí la distancia entre el banner y la caja */
+  padding-inline: 0;
+}
+
+/* 2) La caja ocupa todo el ancho disponible (sin el truco de 100vw, que desbordaba con la barra de scroll). */
+.page:is(.page--ancha, :has(> .prof-buscador)) {
+  padding-top: 1.25rem;    /* Ajusta aquí la distancia arriba dentro de la caja */
+  padding-bottom: 2rem;    /* Ajusta aquí la distancia abajo dentro de la caja */
+  padding-inline: clamp(1rem, 3vw, 3rem);
+  border-radius: 0;
+  border-inline: 0;
+  border-top: 0;
+}
+
+.page:is(.page--ancha, :has(> .prof-buscador)) h1 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: clamp(3.3rem, 3.5vw, 2.5rem); /* Modifica este tamaño para el título */
+  line-height: 1.15;
+}
+
+.page:is(.page--ancha, :has(> .prof-buscador)) .page__intro {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+/* título y frase alineados con la primera tarjeta (ancho de la flecha + espacio) */
+.page:is(.page--ancha, :has(> .prof-buscador)) h1,
+.page:is(.page--ancha, :has(> .prof-buscador)) .page__intro {
+  padding-left: calc(48px + 0.9rem);
+}
+
+/* ---------- Carrusel ---------- */
+
+.prof-carrusel {
+  --visibles: 6;
+  /* tarjetas que se ven a la vez */
+  --separacion: 0.5rem;
+  /* espacio entre tarjetas */
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+
+@media (max-width: 1600px) {
+  .prof-carrusel {
+    --visibles: 5;
+  }
+}
+
+@media (max-width: 1300px) {
+  .prof-carrusel {
+    --visibles: 4;
+  }
+}
+
+@media (max-width: 992px) {
+  .prof-carrusel {
+    --visibles: 3;
+  }
+}
+
+@media (max-width: 700px) {
+  .prof-carrusel {
+    --visibles: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .prof-carrusel {
+    --visibles: 1;
+  }
+}
+
+.prof-pista {
+  display: flex;
+  gap: var(--separacion);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.prof-pista::-webkit-scrollbar {
+  display: none;
+}
+
+.prof-flecha {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: #faf9ff;
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+}
+
+.prof-flecha:hover:not(:disabled) {
+  color: #131105;
+  background: #faf9ff;
+}
+
+.prof-flecha:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* ---------- Tarjeta ---------- */
+
+.prof {
+  flex: 0 0 calc((100% - (var(--visibles) - 1) * var(--separacion)) / var(--visibles));
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: rgb(74 63 168 / 0.3);
+  border: 1px solid rgb(196 186 255 / 0.25);
+  border-radius: 8px;
+}
+
+.prof__foto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.prof__foto--vacia {
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  background: rgba(106, 140, 187, 0.45);
+}
+
+.prof__cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0.75rem 0.75rem 0.85rem;
+}
+
+.prof h2 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.prof__cargo {
+  margin: -0.2rem 0 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-muted);
+}
+
+.prof dl {
+  margin: 0;
+}
+
+.prof dt {
+  margin-top: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.prof dd {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.prof dd a {
+  text-decoration: underline;
+}
+
+.prof__acciones {
+  margin-top: auto;
+  padding-top: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.prof__cvlac {
+  display: inline-block;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  background: var(--header-bg);
+  border: 1px solid rgba(255, 255, 255, 0.963);
+  border-radius: 4px;
+}
+
+a.prof__cvlac:hover {
+  background: #5d7bb6f6;
+}
+
+.prof__cvlac--inactivo {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ---------- Correo ---------- */
+
+.prof dd.prof__correo {
+  font-size: 0.75rem;
+  overflow-wrap: break-word;
+}
+
+/* ---------- Buscador ---------- */
+
+.prof-buscador {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.prof-buscador input {
+  width: min(100%, 360px);
+  padding: 0.6rem 1rem;
+  font: inherit;
+  color: inherit;
+  background: rgb(74 63 168 / 0.3);
+  border: 1px solid rgb(196 186 255 / 0.25);
+  border-radius: 999px;
+}
+
+.prof-buscador input::placeholder {
+  color: var(--text-muted);
+}
+
+.prof-buscador input:focus {
+  outline: 2px solid rgb(196 186 255 / 0.7);
+  outline-offset: 2px;
+}
+
+.prof-vacio {
+  margin: 2rem 0 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ---------- Contador y barra de progreso ---------- */
+
+.prof-progreso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+}
+
+.prof-progreso__texto {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.prof-progreso__barra {
+  position: relative;
+  width: min(100%, 240px);
+  height: 4px;
+  background: rgb(196 186 255 / 0.2);
+  border-radius: 999px;
+}
+
+.prof-progreso__relleno {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: #faf9ff;
+  border-radius: 999px;
+  transition: left 0.25s, width 0.25s;
+}
+
+/* ---------- Datos sin etiqueta (nivel de estudios y correo) ---------- */
+
+.prof dd.prof__sola {
+  margin-top: 0.5rem;
+}
+
+/* ---------- Líneas de investigación (lista con guion + "+N más") ---------- */
+
+.prof__lineas {
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prof__linea {
+  position: relative;
+  padding-left: 0.9rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  /* corta solo entre palabras (no en medio de una palabra) */
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.prof__linea+.prof__linea,
+.prof__linea+li {
+  margin-top: 0.3rem;
+}
+
+.prof__linea::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+}
+
+.prof__mas {
+  padding: 0;
+  font: inherit;
+  font-size: 0.75rem;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.prof__mas:hover {
+  opacity: 0.8;
+}
